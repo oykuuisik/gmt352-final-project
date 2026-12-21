@@ -41,3 +41,10 @@ The system models a campus and its surrounding environment where field observers
 
 ### Sequence Diagram
 ![Sequence Diagram](sequence_diagram.drawio.png)
+
+
+
+## Real-Life Dataset Integration
+
+- **Dataset:** CORINE Land Cover (CLC) (reference year: verify the exact CLC edition you downloaded, e.g., CLC 2018) covering the Beytepe campus area, mapped to classes `112`, `141`, `231`, `311`, and `512`.
+- **Mapping to Synthetic Records (`seed_data.sql`):** Campus coordinates (`lat_lon`) and zone names (`LOCATION`) are linked to `CORINE_CLASS` codes via `corine_code`, and each `POST_OBSERVATION` receives a `SCORE_RECORD` based on land-cover priority and observation verification.
