@@ -2,30 +2,35 @@
 # GMT 352 Final Project — DiDE Geospatial Monitoring
 
 ## Problem Definition
-Campus and surrounding areas face uncontrolled waste accumulation, overflow management gaps, and land-cover pressures that degrade local habitats. This project designs a geospatial monitoring and scoring workflow linking field observations with Corine LU/LC layers.
+Campus and surrounding areas face uncontrolled waste accumulation, overflow management gaps, and land-cover pressures that degrade local habitats. This project designs a geospatial monitoring and scoring workflow linking field observations with CORINE Land Use/Land Cover (LU/LC) layers.
 
 ## UN SDG Linkage
-Primary alignment with **SDG 15 (Life on Land)**—mapping waste and habitat-stress hotspots supports local degradation indicators—supported by **SDG 11 (Sustainable Cities and Communities)**.
+Primary alignment with SDG 15 (Life on Land)—mapping waste and habitat-stress hotspots supports local degradation indicators—supported by SDG 11 (Sustainable Cities and Communities).
 
 ## Legal & Ethical Aspects
 Field photos must exclude or blur faces, license plates, and private interiors (KVKK/GDPR compliance). Coordinates are anonymized before sharing, and no restricted or trespassed areas are sampled.
 
 
 ## Mini-World Description
-The system models a campus and its surrounding environment where field observers report waste bins, overflow incidents, and environmental conditions with location and timestamp data. These observations are spatially linked to Corine Land Use/Land Cover (LU/LC) classes and graded using a point-based scheme derived from ecological pressure literature.
+The system models a campus and its surrounding environment where field observers report waste bins, overflow incidents, and environmental conditions with location and timestamp data. These observations are spatially linked to CORINE Land Use/Land Cover (LU/LC) classes and graded using a point-based scheme derived from ecological pressure literature.
 
 ## System Requirements
-- Store field observations with coordinates, timestamp, photo reference, and notes.
-- Spatially link each observation to a Corine LU/LC class.
-- Calculate and store environmental scores with clear rationales for each post.
-- Generate a leaderboard and identify high-risk (negative-score) zones.
-- Protect privacy by anonymizing coordinates and excluding faces/license plates.
+-Store field observations with coordinates, timestamp, photo reference, and notes.
+-Spatially link each observation to a CORINE LU/LC class.
+-Calculate and store environmental scores with clear rationales for each post.
+-Generate a leaderboard and identify high-risk (negative-score) zones.
+-Protect privacy by anonymizing coordinates and excluding faces/license plates.
 
 ## Stakeholders (Actors)
 - **Field Observer / Student:** Submits geo-tagged observations and views their score on the leaderboard.
 - **Cleaning / Environmental Unit:** Views negative-score and overflow hotspots to plan collection routes.
 - **Campus / GIS Manager:** Reviews land-cover-based risk reports and monitors chronic problem areas.
 - **Evaluator / Researcher:** Audits data quality, queries, and SDG/literature alignment.
+
+Literature Reference & Design Alignment
+
+Reference: Laso Bayas, J. C., See, L., Bartl, H., Sturn, T., Karner, M., Fraisl, D., Moorthy, I., Busch, M., van der Velde, M., & Fritz, S. (2020). Crowdsourcing LUCAS: Citizens Generating Reference Land Cover and Land Use Data with a Mobile App. Land, 9(11), 446. https://doi.org/10.3390/land9110446
+Alignment: Supports citizen-sourced LU/LC observation protocols, CORINE/LUCAS reference context, and quality-flagged/scored review workflows. Note that current schema.sql omits explicit QA fields (such as distance-to-target, skipped flags, or monetary incentives) and is slated for future extension.
 
 
 ## System Diagrams
@@ -44,7 +49,7 @@ The system models a campus and its surrounding environment where field observers
 
 
 
-## Real-Life Dataset Integration
-
-- **Dataset:** CORINE Land Cover (CLC) (reference year: verify the exact CLC edition you downloaded, e.g., CLC 2018) covering the Beytepe campus area, mapped to classes `112`, `141`, `231`, `311`, and `512`.
-- **Mapping to Synthetic Records (`seed_data.sql`):** Campus coordinates (`lat_lon`) and zone names (`LOCATION`) are linked to `CORINE_CLASS` codes via `corine_code`, and each `POST_OBSERVATION` receives a `SCORE_RECORD` based on land-cover priority and observation verification.
+Database & Queries
+schema.sql: Relational schema for USER, LOCATION, CORINE_CLASS, POST_OBSERVATION, and SCORE_RECORD.
+generate_seed.py & seed_data.sql: Synthetic seed dataset (200 rows per table; 1,000 rows total).
+queries.sql: Five analytical queries supporting prioritization, role/zone summaries, and data-quality checks.
