@@ -26,3 +26,18 @@ The system models a campus and its surrounding environment where field observers
 - **Cleaning / Environmental Unit:** Views negative-score and overflow hotspots to plan collection routes.
 - **Campus / GIS Manager:** Reviews land-cover-based risk reports and monitors chronic problem areas.
 - **Evaluator / Researcher:** Audits data quality, queries, and SDG/literature alignment.
+
+
+## System Diagrams
+
+### Entity–Relationship (ER) Diagram
+![ER Diagram](er_diagram.drawio.png)
+
+### Use-Case Diagram
+![Use-Case Diagram](use_case_diagram.drawio.png)
+
+### Class Diagram
+![Class Diagram](class_diagram.drawio%20(1).png)
+
+### Sequence Diagram
+![Sequence Diagram](sequence_diagram.drawio.png)
