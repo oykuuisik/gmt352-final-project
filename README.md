@@ -9,3 +9,20 @@ Primary alignment with **SDG 15 (Life on Land)**—mapping waste and habitat-str
 
 ## Legal & Ethical Aspects
 Field photos must exclude or blur faces, license plates, and private interiors (KVKK/GDPR compliance). Coordinates are anonymized before sharing, and no restricted or trespassed areas are sampled.
+
+
+## Mini-World Description
+The system models a campus and its surrounding environment where field observers report waste bins, overflow incidents, and environmental conditions with location and timestamp data. These observations are spatially linked to Corine Land Use/Land Cover (LU/LC) classes and graded using a point-based scheme derived from ecological pressure literature.
+
+## System Requirements
+- Store field observations with coordinates, timestamp, photo reference, and notes.
+- Spatially link each observation to a Corine LU/LC class.
+- Calculate and store environmental scores with clear rationales for each post.
+- Generate a leaderboard and identify high-risk (negative-score) zones.
+- Protect privacy by anonymizing coordinates and excluding faces/license plates.
+
+## Stakeholders (Actors)
+- **Field Observer / Student:** Submits geo-tagged observations and views their score on the leaderboard.
+- **Cleaning / Environmental Unit:** Views negative-score and overflow hotspots to plan collection routes.
+- **Campus / GIS Manager:** Reviews land-cover-based risk reports and monitors chronic problem areas.
+- **Evaluator / Researcher:** Audits data quality, queries, and SDG/literature alignment.
