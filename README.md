@@ -1,37 +1,34 @@
 # gmt352-final-project
-# GMT 352 Final Project — DiDE Geospatial Monitoring
+# GMT 352 Final Project — Geospatial Monitoring and Scoring System
 
 ## Problem Definition
-Campus and surrounding areas face uncontrolled waste accumulation, overflow management gaps, and land-cover pressures that degrade local habitats. This project designs a geospatial monitoring and scoring workflow linking field observations with CORINE Land Use/Land Cover (LU/LC) layers.
+University campuses and surrounding peri-urban areas face recurring waste accumulation, overflow management gaps, and land-cover pressures that degrade local habitats. In this project, I built a relational database prototype that connects field observations with CORINE Land Cover (CLC) reference classes (112, 141, 231, 311, 512) and scoring records to support environmental monitoring and triage. The schema, seed data, and queries are already tested in PostgreSQL, though live field measurements and a real spatial join are still future work.
 
 ## UN SDG Linkage
-Primary alignment with SDG 15 (Life on Land)—mapping waste and habitat-stress hotspots supports local degradation indicators—supported by SDG 11 (Sustainable Cities and Communities).
+SDG 15 (Life on Land) is the main focus because linking observations to CLC classes—such as forest and water-adjacent zones—helps track habitat sensitivity. SDG 11 (Sustainable Cities and Communities) supports this through observation counts, priority scores, and daily reporting trends as proxy indicators..
 
 ## Legal & Ethical Aspects
 Field photos must exclude or blur faces, license plates, and private interiors (KVKK/GDPR compliance). Coordinates are anonymized before sharing, and no restricted or trespassed areas are sampled.
 
 
 ## Mini-World Description
-The system models a campus and its surrounding environment where field observers report waste bins, overflow incidents, and environmental conditions with location and timestamp data. These observations are spatially linked to CORINE Land Use/Land Cover (LU/LC) classes and graded using a point-based scheme derived from ecological pressure literature.
+The system models a campus and its surroundings where observers record geo-tagged entries with coordinates, a timestamp, a photo reference, and notes. Each location links to a CORINE Land Cover class through relational keys, and each observation pairs with a score record holding points and a short rationale for review and triage.
 
 ## System Requirements
--Store field observations with coordinates, timestamp, photo reference, and notes.
--Spatially link each observation to a CORINE LU/LC class.
--Calculate and store environmental scores with clear rationales for each post.
--Generate a leaderboard and identify high-risk (negative-score) zones.
--Protect privacy by anonymizing coordinates and excluding faces/license plates.
+Store field observations with coordinates, timestamp, photo reference, and notes.
+Link locations and observations to CORINE Land Cover classes via relational keys (a PostGIS spatial join is left for future work).
+Store priority or environmental scores with clear rationales.
+Run analytical queries for class summaries, role averages, top observations, missing-score checks, and daily trends.
+Keep privacy safeguards in place and respect PostgreSQL constraints, including quoting the reserved USER table name.
 
 ## Stakeholders (Actors)
-- **Field Observer / Student:** Submits geo-tagged observations and views their score on the leaderboard.
-- **Cleaning / Environmental Unit:** Views negative-score and overflow hotspots to plan collection routes.
-- **Campus / GIS Manager:** Reviews land-cover-based risk reports and monitors chronic problem areas.
-- **Evaluator / Researcher:** Audits data quality, queries, and SDG/literature alignment.
+Field Observer / Student (student, volunteer): Submits geo-tagged observations and checks their standing.
+Cleaning / Environmental Unit (staff): Reviews high-priority or overflow spots to plan pickup routes.
+Campus / GIS Manager: Looks over land-cover risk summaries and recurring problem zones.
+Evaluator / Researcher (researcher): Audits data quality, query results, missing scores, and literature alignment.
 
-Literature Reference & Design Alignment
-
+## Literature Reference & Design Alignment
 Reference: Laso Bayas, J. C., See, L., Bartl, H., Sturn, T., Karner, M., Fraisl, D., Moorthy, I., Busch, M., van der Velde, M., & Fritz, S. (2020). Crowdsourcing LUCAS: Citizens Generating Reference Land Cover and Land Use Data with a Mobile App. Land, 9(11), 446. https://doi.org/10.3390/land9110446
-Alignment: Supports citizen-sourced LU/LC observation protocols, CORINE/LUCAS reference context, and quality-flagged/scored review workflows. Note that current schema.sql omits explicit QA fields (such as distance-to-target, skipped flags, or monetary incentives) and is slated for future extension.
-
 
 ## System Diagrams
 
